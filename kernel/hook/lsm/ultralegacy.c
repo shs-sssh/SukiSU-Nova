@@ -52,7 +52,7 @@ static int ksu_task_fix_setuid(struct cred *new, const struct cred *old, int fla
 
 static int (*orig_file_permission) (struct file *file, int mask) __read_mostly = nullptr;
 
-#include "lsm_hooks_ultralegacy_port.h"
+#include "ultralegacy_port.h"
 
 static int ksu_file_permission(struct file *file, int mask)
 {
@@ -351,9 +351,12 @@ static void ksu_decide_inode_setxattr(bool sh_hooked)
 
 static void ksu_decide_setprocattr(bool sh_hooked)
 {
-	if (!sh_hooked)
-		return;
-	LSM_HACK_RESTORE(setprocattr);
+	/*
+	 * Keep the setprocattr wrapper even when the
+	 * security_context_to_sid_core branch hook succeeded; the branch hook
+	 * is skipped for newline-prefixed payloads.
+	 */
+	(void)sh_hooked;
 }
 
 static inline void ksu_register_lsm_hook(void)

@@ -123,17 +123,17 @@ config KSU_HEURISTIC_IN_TREE_BUILD
 	depends on KSU
 	default y
 	help
-	  Note: if youre building out-of-tree, configure by editing ksu.c #defines instead.
+	  Note: if youre building out-of-tree, configure by editing core/init.c #defines instead.
 
 config KPM
     bool "Enable SukiSU KPM"
     depends on KSU && 64BIT
-    default n
+    default y
     help
       Enabling this option will activate the KPM feature of SukiSU.
       This option is suitable for scenarios where you need to force KPM to be enabled.
       but it may affect system stability.
-      KPM is only built on Linux 5.10 and newer. On older kernels this
+      KPM is only built on Linux 3.10 and newer. On older kernels this
       option is ignored and all KPM code is compiled out.
     select KALLSYMS
     select KALLSYMS_ALL
